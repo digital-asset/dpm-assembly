@@ -21,7 +21,7 @@ jobs:
   oci-bundle:
     if: contains(github.event.pull_request.labels.*.name, 'Weekly-Testing')
 
-    runs-on: digital-asset-dpm-assembly
+    runs-on: 0.30usd-04cpu-015gb-beta
     outputs:
       version_tag: ${{ steps.uptick-latest.outputs.version_tag }}
 

@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   get-devnet-versions:
-    runs-on: digital-asset-dpm-assembly
+    runs-on: 0.30usd-04cpu-015gb-beta
 
     outputs:
       splice-version: ${{ steps.versions.outputs.splice-version }}
@@ -40,7 +40,7 @@ jobs:
           environment: devnet
 
   get-testnet-versions:
-    runs-on: digital-asset-dpm-assembly
+    runs-on: 0.30usd-04cpu-015gb-beta
 
     outputs:
       splice-version: ${{ steps.versions.outputs.splice-version }}
@@ -61,7 +61,7 @@ jobs:
           environment: testnet
 
   get-mainnet-versions:
-    runs-on: digital-asset-dpm-assembly
+    runs-on: 0.30usd-04cpu-015gb-beta
 
     outputs:
       splice-version: ${{ steps.versions.outputs.splice-version }}
@@ -82,7 +82,7 @@ jobs:
           environment: mainnet
 
   update-artifact-tags:
-    runs-on: digital-asset-dpm-assembly
+    runs-on: 0.30usd-04cpu-015gb-beta
     needs:
       - get-devnet-versions
       - get-testnet-versions
