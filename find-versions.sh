@@ -174,8 +174,8 @@ update_yaml_file() {
     for i in "${!COMPONENTS[@]}"; do
         version="${FOUND_VERSIONS[$i]}"
         if [[ "$version" == "N/A" ]]; then
-            echo "Skipping ${COMPONENTS[$i]} (no version found)"
-            continue
+            echo "Error: no version found for ${COMPONENTS[$i]}; not updating" >&2
+            return 1
         fi
         old=$(C="${COMPONENTS[$i]}" yq -r '.components[strenv(C)].version' "$file")
         if [[ "$old" != "$version" ]] &&
