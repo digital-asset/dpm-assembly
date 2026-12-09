@@ -178,12 +178,13 @@ update_yaml_file() {
             continue
         fi
         old=$(C="${COMPONENTS[$i]}" yq -r '.components[strenv(C)].version' "$file")
-        C="${COMPONENTS[$i]}" V="$version" \
-            yq -i '.components[strenv(C)].version = strenv(V)' "$tmp"
-        if [[ "$old" == "$version" ]]; then
-            printf "  %-20s %s (unchanged)\n" "${COMPONENTS[$i]}" "$version"
-        else
+        if [[ "$old" != "$version" ]] &&
+            [[ "$(printf '%s\n%s\n' "$old" "$version" | sort -V | tail -n 1)" == "$version" ]]; then
+            C="${COMPONENTS[$i]}" V="$version" \
+                yq -i '.components[strenv(C)].version = strenv(V)' "$tmp"
             printf "  %-20s %s -> %s\n" "${COMPONENTS[$i]}" "$old" "$version"
+        else
+            printf "  %-20s %s (unchanged)\n" "${COMPONENTS[$i]}" "$old"
         fi
     done
 
