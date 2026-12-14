@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   create-pr:
-    runs-on: 0.30usd-04cpu-015gb-beta
+    runs-on: 0.27usd-04cpu-015gb
     env:
       READ_REGISTRY: "europe-docker.pkg.dev/da-images/public-all"
       READ_GHCR_REGISTRY_DPM: "ghcr.io/digital-asset/temp"
