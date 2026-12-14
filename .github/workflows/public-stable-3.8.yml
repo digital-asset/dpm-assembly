@@ -26,7 +26,7 @@ permissions:
 
 jobs:
   oci-bundle:
-    runs-on: 0.30usd-04cpu-015gb-beta
+    runs-on: 0.27usd-04cpu-015gb
 
     timeout-minutes: 30
     steps:
@@ -130,7 +130,7 @@ jobs:
               - Follow [installation instructions](https://docs.canton.network/sdks-tools/cli-tools/dpm#installation) or [manual installation instructions](https://docs.canton.network/sdks-tools/cli-tools/dpm#manual-installation-instructions)
 
   docker:
-    runs-on: 0.30usd-04cpu-015gb-beta
+    runs-on: 0.27usd-04cpu-015gb
     needs:
       - oci-bundle
     steps:
