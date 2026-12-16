@@ -167,7 +167,7 @@ jobs:
         uses: ./.github/actions/update-tags
         with:
           artifacts: '["sdk-manifests/open-source", "docker/sdk"]'
-          version: 3.7.6
+          version: 3.7.7
           tags: '["latest","3.7"]'
           registry: ${{ env.REGISTRY }}
 
@@ -176,7 +176,7 @@ jobs:
         uses: ./.github/actions/update-tags
         with:
           artifacts: '["sdk-manifests/open-source", "docker/sdk"]'
-          version: 3.7.6
+          version: 3.7.7
           tags: '["devnet"]'
           registry: ${{ env.REGISTRY }}
 
@@ -184,7 +184,7 @@ jobs:
         uses: ./.github/actions/update-tags
         with:
           artifacts: '["sdk-manifests/open-source", "docker/sdk"]'
-          version: 3.7.6
+          version: 3.7.7
           tags: '["testnet"]'
           registry: ${{ env.REGISTRY }}
 
@@ -192,7 +192,7 @@ jobs:
         uses: ./.github/actions/update-tags
         with:
           artifacts: '["sdk-manifests/open-source", "docker/sdk"]'
-          version: 3.7.6
+          version: 3.7.7
           tags: '["mainnet"]'
           registry: ${{ env.REGISTRY }}
 
@@ -236,7 +236,7 @@ jobs:
         uses: ./.github/actions/update-tags
         with:
           artifacts: '["docker/darsyncer"]'
-          version: 3.1.0
+          version: 3.2.0
           tags: '["devnet","testnet","mainnet"]'
           registry: ${{ env.REGISTRY }}
 
@@ -253,6 +253,6 @@ jobs:
         uses: ./.github/actions/update-tags
         with:
           artifacts: '["docker/covalidation-service"]'
-          version: 0.15.0
+          version: 0.16.0
           tags: '["latest", "devnet","testnet"]'
           registry: ${{ env.REGISTRY }}

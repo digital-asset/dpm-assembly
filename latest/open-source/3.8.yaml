@@ -1,9 +1,9 @@
 # 3.8 release
 edition: open-source
-version: 3.8.0
+version: 3.8.1
 components:
   canton-open-source:
-    version: 3.8.0
+    version: 3.8.1
   codegen:
     version: 3.8.1
   daml-new:
