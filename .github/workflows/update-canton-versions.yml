@@ -163,12 +163,12 @@ jobs:
           registry: ${{ env.REGISTRY }}
 
       # SDK bundle / docker
-      - name: update tags for sdk (devnet)
+      - name: update tags for sdk (latest)
         uses: ./.github/actions/update-tags
         with:
           artifacts: '["sdk-manifests/open-source", "docker/sdk"]'
-          version: 3.7.7
-          tags: '["latest","3.7"]'
+          version: 3.8.1
+          tags: '["latest","3.8"]'
           registry: ${{ env.REGISTRY }}
 
       # SDK bundle / docker
@@ -177,7 +177,7 @@ jobs:
         with:
           artifacts: '["sdk-manifests/open-source", "docker/sdk"]'
           version: 3.7.7
-          tags: '["devnet"]'
+          tags: '["3.7", "devnet"]'
           registry: ${{ env.REGISTRY }}
 
       - name: update tags for sdk (testnet)
@@ -241,18 +241,10 @@ jobs:
           registry: ${{ env.REGISTRY }}
 
       # covalidation service
-      - name: update tags for covalidation service (mainnet)
-        uses: ./.github/actions/update-tags
-        with:
-          artifacts: '["docker/covalidation-service"]'
-          version: 0.16.0
-          tags: '["mainnet"]'
-          registry: ${{ env.REGISTRY }}
-
       - name: update tags for covalidation service (all)
         uses: ./.github/actions/update-tags
         with:
           artifacts: '["docker/covalidation-service"]'
           version: 0.16.0
-          tags: '["latest", "devnet","testnet"]'
+          tags: '["latest", "devnet","testnet","mainnet"]'
           registry: ${{ env.REGISTRY }}
